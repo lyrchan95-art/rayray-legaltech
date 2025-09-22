@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Prenup Assistant - Fair, Transparent Prenuptial Agreements</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #fafafa;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #5d4037, #8d6e63);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: #ffab91;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #ffab91;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(93, 64, 55, 0.8), rgba(141, 110, 99, 0.8)), 
+                        url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 5rem 0;
+            margin-bottom: 3rem;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #ffab91;
+            color: #5d4037;
+            padding: 14px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 171, 145, 0.3);
+        }
+        
+        .btn:hover {
+            background: #ff8a65;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 171, 145, 0.4);
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-bottom: 3rem;
+        }
+        
+        /* Article Styles */
+        article {
+            background: white;
+            border-radius: 10px;
+            padding: 2.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        
+        article h2 {
+            color: #5d4037;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #ffab91;
+            padding-bottom: 0.8rem;
+        }
+        
+        article h3 {
+            color: #8d6e63;
+            margin: 2rem 0 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        article h3 i {
+            margin-right: 10px;
+            color: #ffab91;
+        }
+        
+        article p {
+            margin-bottom: 1.2rem;
+            font-size: 1.05rem;
+        }
+        
+        .highlight {
+            background: linear-gradient(to right, #fbe9e7, #f5f5f5);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            border-left: 5px solid #ffab91;
+        }
+        
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 2rem 0;
+        }
+        
+        .step-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: transform 0.3s;
+            border-top: 4px solid #ffab91;
+        }
+        
+        .step-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .step-number {
+            background: #5d4037;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .step-card h4 {
+            color: #5d4037;
+            margin-bottom: 0.8rem;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 2rem 0;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+            border-left: 4px solid #ffab91;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-card i {
+            font-size: 2rem;
+            color: #ffab91;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h4 {
+            color: #5d4037;
+            margin-bottom: 0.8rem;
+        }
+        
+        .prenup-example {
+            background: #f5f5f5;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .clause {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .clause:last-child {
+            border-bottom: none;
+        }
+        
+        .clause-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+        
+        .clause-title {
+            font-weight: 600;
+            color: #5d4037;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            background: white;
+            border-radius: 10px;
+            padding: 1.8rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .sidebar h3 {
+            color: #5d4037;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #ffab91;
+            padding-bottom: 0.7rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .sidebar h3 i {
+            margin-right: 10px;
+            color: #ffab91;
+        }
+        
+        .demo-box {
+            background: linear-gradient(to bottom right, #5d4037, #8d6e63);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .demo-box h4 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .demo-btn {
+            display: inline-block;
+            background: white;
+            color: #5d4037;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .demo-btn:hover {
+            background: #fbe9e7;
+            transform: scale(1.05);
+        }
+        
+        .benefits-list {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .benefits-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .benefits-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .benefits-list li i {
+            color: #4caf50;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .testimonial {
+            background: #fbe9e7;
+            padding: 1.2rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            text-align: right;
+            margin-top: 0.8rem;
+            font-weight: 600;
+            color: #5d4037;
+        }
+        
+        .legal-disclaimer {
+            background: #fff3e0;
+            border: 1px solid #ffb74d;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #5d4037, #8d6e63);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: #ffab91;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #fbe9e7;
+            margin-bottom: 0.8rem;
+            display: block;
+            text-decoration: none;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 1.5rem;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            transition: background 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: #ffab91;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ffccbc;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .process-steps, .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+            }
+            
+            nav {
+                display: none;
+                width: 100%;
+                margin-top: 1rem;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 0 0 10px;
+            }
+            
+            article {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-handshake"></i>
+                    AI Prenup Assistant
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Resources</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Smart, Fair Prenuptial Agreements with AI Assistance</h1>
+            <p>Create comprehensive, legally sound prenups that protect both partners while strengthening your relationship foundation.</p>
+            <a href="#demo" class="btn">Start Your Prenup Journey</a>
+        </div>
+    </section>
+
+    
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            <!-- Article Content -->
+            <div class="article-content">
+                <article>
+                    <h2>Modernizing Prenuptial Agreements with AI Technology</h2>
+                    <p>Prenuptial agreements have evolved from being solely about wealth protection to becoming tools for building stronger marital foundations. Our AI Prenup Assistant makes this process transparent, fair, and accessible to all couples.</p>
+                    
+                    <div class="highlight">
+                        <p><strong>Important:</strong> Our AI generates draft agreements based on your inputs, but we always recommend final review by a qualified attorney in your jurisdiction before signing.</p>
+                    </div>
+                    
+                    <h3><i class="fas fa-cogs"></i> How the AI Prenup Assistant Works</h3>
+                    <p>Our system guides you through a thoughtful process that considers both legal requirements and relationship dynamics:</p>
+                    
+                    <div class="process-steps">
+                        <div class="step-card">
+                            <div class="step-number">1</div>
+                            <h4>Individual Assessment</h4>
+                            <p>Each partner completes a confidential financial and personal assessment</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">2</div>
+                            <h4>Joint Discussion</h4>
+                            <p>AI facilitates conversation about values, expectations, and concerns</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">3</div>
+                            <h4>Agreement Drafting</h4>
+                            <p>AI generates a customized draft based on your inputs and local laws</p>
+                        </div>
+                    </div>
+                    
+                    <h3><i class="fas fa-robot"></i> AI-Powered Features for Fair Agreements</h3>
+                    <p>Our technology incorporates multiple advanced capabilities:</p>
+                    
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <i class="fas fa-balance-scale"></i>
+                            <h4>Fairness Analysis</h4>
+                            <p>AI evaluates agreement balance and flags potentially unfair clauses</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-gavel"></i>
+                            <h4>Legal Compliance</h4>
+                            <p>Ensures your agreement meets jurisdictional requirements</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-chart-line"></i>
+                            <h4>Future Projection</h4>
+                            <p>Models financial scenarios for informed decision-making</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-file-contract"></i>
+                            <h4>Clause Library</h4>
+                            <p>Access to hundreds of legally-vetted prenup provisions</p>
+                        </div>
+                    </div>
+
+                    <!-- AI Chat Section -->
+
+        <section class="ai-chat-section">
+            <h2>Ask Our AI Prenup Assistant</h2>
+            <p>Get instant prenup recommendations by chatting with our AI assistant below.</p>
+            
+            <div class="chat-container">
+                <div class="input-group">
+                    <h3> Who are you? </h3>
+                    <select id="agentType">
+                        <option value="Please draft prenup for serial entrepreneurs focusing on asset and business protection">Serial Entrepreneur</option>
+                        <option value="please draft prenup for heirs to family fortune focusing on legacy and inheritance preservation">Heir to Family Fortune</option>
+                       <!--<option value="You are a luxury travel consultant. Focus on premium experiences">Luxury Travel Consultant</option>//
+                        <option value="You are an adventure travel specialist. Focus on outdoor activities">Adventure Specialist</option>// -->
+                    </select>
+                    <input type="text" id="questionInput" placeholder="Ask about prenup protections, assests allocation...">
+                    <button onclick="askQuestion()">Get Recommendation</button>
+                </div>
+                <div id="response">
+                    💬 Ask me anything about prenups! I can personalize your agreement based on your needs.
+            </div>
+        
+                    
+                    <h3><i class="fas fa-file-alt"></i> Sample AI-Generated Prenup Clauses</h3>
+                    <div class="prenup-example">
+                        <div class="clause">
+                            <div class="clause-header">
+                                <span class="clause-title">Property Division</span>
+                                <span class="clause-status">Customized</span>
+                            </div>
+                            <p><strong>Premarital Assets:</strong> Each party retains ownership of assets brought into marriage</p>
+                            <p><strong>Marital Property:</strong> Assets acquired during marriage divided 60/40 based on income contribution</p>
+                            <p><strong>Family Heirlooms:</strong> Specific items identified and protected for each party</p>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-header">
+                                <span class="clause-title">Spousal Support</span>
+                                <span class="clause-status">Income-Based</span>
+                            </div>
+                            <p><strong>Duration:</strong> Support limited to 3 years post-divorce</p>
+                            <p><strong>Calculation:</strong> Based on income disparity and marriage duration</p>
+                            <p><strong>Conditions:</strong> Modifications for cohabitation or substantial income change</p>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-header">
+                                <span class="clause-title">Business Protection</span>
+                                <span class="clause-status">Entrepreneur-Focused</span>
+                            </div>
+                            <p><strong>Business Value:</strong> Pre-marital business value protected from division</p>
+                            <p><strong>Growth Allocation:</strong> Marital portion of business growth subject to equitable distribution</p>
+                            <p><strong>Management Rights:</strong> Original owner maintains control regardless of marital status</p>
+                        </div>
+                    </div>
+                    
+                    <h3><i class="fas fa-shield-alt"></i> Benefits of AI-Assisted Prenuptial Agreements</h3>
+                    <p>Traditional prenup process versus AI-assisted approach:</p>
+                    
+                    <ul>
+                        <li><strong>Cost Efficiency:</strong> Reduce legal fees by 60-80% with AI drafting</li>
+                        <li><strong>Transparency:</strong> Both partners understand all terms clearly</li>
+                        <li><strong>Comprehensiveness:</strong> AI considers scenarios humans might overlook</li>
+                        <li><strong>Emotional Intelligence:</strong> Guidance on discussing sensitive topics</li>
+                        <li><strong>Legal Updates:</strong> Automatic adjustments for changing laws</li>
+                        <li><strong>Customization:</strong> Tailored to your specific situation and values</li>
+                    </ul>
+                    
+                    <h3><i class="fas fa-user-friends"></i> Who Benefits from AI Prenup Assistance?</h3>
+                    <p>Our technology serves diverse couples with varying needs:</p>
+                    
+                    <ul>
+                        <li><strong>High-Net-Worth Individuals:</strong> Complex asset protection</li>
+                        <li><strong>Business Owners:</strong> Company valuation and protection</li>
+                        <li><strong>Blended Families:</strong> Inheritance planning for children</li>
+                        <li><strong>Career-Focused Couples:</strong> Addressing future earning potential</li>
+                        <li><strong>International Couples:</strong> Navigating cross-border legal issues</li>
+                        <li><strong>All Couples:</strong> Clear communication and expectation setting</li>
+                    </ul>
+                    
+                    <h3><i class="fas fa-lock"></i> Privacy and Security</h3>
+                    <p>We understand the sensitivity of prenuptial discussions:</p>
+                    
+                    <ul>
+                        <li><strong>End-to-End Encryption:</strong> All data protected with bank-level security</li>
+                        <li><strong>Confidentiality:</strong> Your information never shared or sold</li>
+                        <li><strong>Data Control:</strong> You decide what to include in the final document</li>
+                        <li><strong>Secure Storage:</strong> Documents stored with military-grade encryption</li>
+                        <li><strong>Right to Delete:</strong> Full data deletion upon request</li>
+                    </ul>
+                    
+                    <p>The AI Prenup Assistant represents the future of relationship planning—where technology facilitates difficult conversations, ensures fairness, and provides legal protection while respecting the emotional dimensions of marriage. By making prenuptial agreements more accessible and understandable, we help couples build stronger foundations for their life together.</p>
+                </article>
+            </div>
+            
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="demo-box" id="demo">
+                    <h4>Start Your Prenup</h4>
+                    <p>See how AI can help create a fair, comprehensive agreement</p>
+                    <a href="#" class="demo-btn">Begin Assessment</a>
+                </div>
+                
+                <h3><i class="fas fa-check-circle"></i> Key Advantages</h3>
+                <ul class="benefits-list">
+                    <li><i class="fas fa-dollar-sign"></i> Save thousands on legal fees</li>
+                    <li><i class="fas fa-clock"></i> Complete in days, not months</li>
+                    <li><i class="fas fa-heart"></i> Strengthen communication</li>
+                    <li><i class="fas fa-shield-alt"></i> Legally sound documents</li>
+                    <li><i class="fas fa-users"></i> Fair to both partners</li>
+                </ul>
+                
+                <h3><i class="fas fa-book"></i> Common Provisions</h3>
+                <ul class="benefits-list">
+                    <li><i class="fas fa-home"></i> Property division</li>
+                    <li><i class="fas fa-briefcase"></i> Business protection</li>
+                    <li><i class="fas fa-university"></i> Debt allocation</li>
+                    <li><i class="fas fa-child"></i> Inheritance planning</li>
+                    <li><i class="fas fa-gem"></i> Special assets</li>
+                </ul>
+                
+                <div class="testimonial">
+                    <p>"The AI assistant helped us have difficult conversations we'd been avoiding. We emerged with a better understanding of each other's values and a fair agreement that protects us both."</p>
+                    <div class="testimonial-author">- Jennifer & Michael, San Francisco</div>
+                </div>
+                
+                <div class="legal-disclaimer">
+                    <p><strong>Legal Disclaimer:</strong> AI Prenup Assistant provides educational information and document drafting assistance. We are not a law firm and do not provide legal advice. Always consult with a qualified attorney in your jurisdiction before finalizing any legal agreement.</p>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AI Prenup Assistant</h3>
+                    <p>Making prenuptial agreements accessible, fair, and relationship-positive through artificial intelligence.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <a href="#">Prenup Guide</a>
+                    <a href="#">State Laws</a>
+                    <a href="#">Financial Planning</a>
+                    <a href="#">Relationship Tools</a>
+                    <a href="#">Legal Directory</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-envelope"></i> support@aiprenup.com</p>
+                    <p><i class="fas fa-phone"></i> 1-800-PRENUP-AI</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Trust Avenue, Suite 500</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 AI Prenup Assistant. All rights reserved. | <a href="#" style="color: #ffccbc;">Privacy Policy</a> | <a href="#" style="color: #ffccbc;">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('nav').classList.toggle('active');
+        });
+        
+        // Demo button interaction
+        document.querySelector('.demo-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('Demo: The AI would now guide you through a series of questions about your assets, financial situation, and relationship expectations. Based on your inputs, it would generate a customized prenuptial agreement draft with fair provisions tailored to your specific circumstances.');
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Add subtle animation to feature cards on scroll
+        window.addEventListener('scroll', function() {
+            const featureCards = document.querySelectorAll('.feature-card, .step-card');
+            featureCards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if(cardTop < windowHeight - 100) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        });
+        
+        // Initialize cards with slight fade-in effect
+        document.querySelectorAll('.feature-card, .step-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s, transform 0.5s';
+        });
+        
+        // Trigger initial animation
+        window.dispatchEvent(new Event('scroll'));
+    </script>
+
+    <!-- Include your API script -->
+    <script src="api.js"></script>
+    
+    <script>
+        async function askQuestion() {
+            const question = document.getElementById('questionInput').value;
+            const agentType = document.getElementById('agentType').value;
+            const responseDiv = document.getElementById('response');
+            
+            if (!question.trim()) {
+                responseDiv.innerHTML = 'Please enter prenup related info to get recommendations.';
+                return;
+            }
+            
+            responseDiv.innerHTML = '<span class="loading"> Analyzing contracts... Searching for perfect result...</span>';
+            
+            try {
+                const answer = await askAIML(question, agentType);
+                responseDiv.innerHTML = `<strong> Prenup Agreement:</strong><br><br>${answer}`;
+            } catch (error) {
+                responseDiv.innerHTML = `❌ Sorry, I'm having trouble connecting right now. Please try again in a moment.`;
+                console.error('Error:', error);
+            }
+        }
+        
+        // Allow pressing Enter to submit
+        document.getElementById('questionInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                askQuestion();
+            }
+        });
+        
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const featureCards = document.querySelectorAll('.feature-card');
+            featureCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
