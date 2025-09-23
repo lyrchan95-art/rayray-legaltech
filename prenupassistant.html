@@ -544,15 +544,18 @@
     </section>
 <section class="ai-chat-section">
             <div class="feature-card">
-            <h1 >Ask Our AI Prenup Assistant</h1>
+            <h2>Ask Our AI Prenup Assistant</h2>
             <p>Get instant prenup recommendations by chatting with our AI assistant below.</p>
             
             <div class="chat-container">
-                <p> <h2> Who are you? </h2></p>
+                
+                   <h3> Who are you? </h3>
                     <select id="agentType">
                         <option value="Please draft prenup for serial entrepreneurs focusing on asset and business protection">Serial Entrepreneur</option>
                         <option value="please draft prenup for heirs to family fortune focusing on legacy and inheritance preservation">Heir to Family Fortune</option>
-                </a>
+                       <!--<option value="You are a luxury travel consultant. Focus on premium experiences">Luxury Travel Consultant</option>//
+                        <option value="You are an adventure travel specialist. Focus on outdoor activities">Adventure Specialist</option>// -->
+                    </a>
                     </select>
                     <input type="text" id="questionInput" placeholder="Ask about prenup protections, assests allocation..."> </input> 
                         <button onclick="askQuestion()">Get Recommendation</button> </div> </select> </a>
@@ -562,5 +565,50 @@
             </div>
             </div>
 
-            </a>
-                   
+            <script src="api.js"></script>
+    
+    <script>
+        async function askQuestion() {
+            const question = document.getElementById('questionInput').value;
+            const agentType = document.getElementById('agentType').value;
+            const responseDiv = document.getElementById('response');
+            
+            if (!question.trim()) {
+                responseDiv.innerHTML = 'Please enter prenup related info to get recommendations.';
+                return;
+            }
+            
+            responseDiv.innerHTML = '<span class="loading"> Analyzing contracts... Searching for perfect result...</span>';
+            
+            try {
+                const answer = await askAIML(question, agentType);
+                responseDiv.innerHTML = `<strong> Prenup Agreement:</strong><br><br>${answer}`;
+            } catch (error) {
+                responseDiv.innerHTML = `❌ Sorry, I'm having trouble connecting right now. Please try again in a moment.`;
+                console.error('Error:', error);
+            }
+        }
+        
+        // Allow pressing Enter to submit
+        document.getElementById('questionInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                askQuestion();
+            }
+        });
+        
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const featureCards = document.querySelectorAll('.feature-card');
+            featureCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
