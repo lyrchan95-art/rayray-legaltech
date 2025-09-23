@@ -541,7 +541,8 @@
         <div class="container">
             <h1>Smart, Fair Prenuptial Agreements with AI Assistance</h1>
             <p>Create comprehensive, legally sound prenups that protect both partners while strengthening your relationship foundation.</p>
-            <a href="#demo" class="btn">Start Your Prenup Journey</a>
+            
+                <button onclick="window.location.href='prenupassistant.html'"class = "btn"> Start Your Prenup Journey </button>
         </div>
     </section>
 
@@ -610,23 +611,26 @@
                     <!-- AI Chat Section -->
 
         <section class="ai-chat-section">
+            <div class="feature-card">
             <h2>Ask Our AI Prenup Assistant</h2>
             <p>Get instant prenup recommendations by chatting with our AI assistant below.</p>
             
             <div class="chat-container">
-                <div class="input-group">
-                    <h3> Who are you? </h3>
+                
+                   <h3> Who are you? </h3>
                     <select id="agentType">
                         <option value="Please draft prenup for serial entrepreneurs focusing on asset and business protection">Serial Entrepreneur</option>
                         <option value="please draft prenup for heirs to family fortune focusing on legacy and inheritance preservation">Heir to Family Fortune</option>
                        <!--<option value="You are a luxury travel consultant. Focus on premium experiences">Luxury Travel Consultant</option>//
                         <option value="You are an adventure travel specialist. Focus on outdoor activities">Adventure Specialist</option>// -->
+                    </a>
                     </select>
-                    <input type="text" id="questionInput" placeholder="Ask about prenup protections, assests allocation...">
-                    <button onclick="askQuestion()">Get Recommendation</button>
-                </div>
-                <div id="response">
+                    <input type="text" id="questionInput" placeholder="Ask about prenup protections, assests allocation..."> </input> 
+                        <button onclick="askQuestion()">Get Recommendation</button> </div> </select> </a>
+        
+        <div id="response">
                     💬 Ask me anything about prenups! I can personalize your agreement based on your needs.
+            </div>
             </div>
         
                     
